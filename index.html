@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Samsidh MindScape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:linear-gradient(135deg,#7fd3ff,#ff9acb);}
+html{scroll-behavior:smooth;}
+
+nav{
+  position:fixed;
+  width:100%;
+  background:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  box-shadow:0 4px 15px rgba(0,0,0,.2);
+  z-index:1000;
+}
+
+.hero{
+  height:100vh;
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+  url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b") center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-align:center;
+}
+
+.hero h1{font-size:3.5rem;}
+.hero p{margin-top:10px;}
+
+section{padding:90px 8%;}
+.title{text-align:center;font-size:2.5rem;color:#1976d2;margin-bottom:40px;}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+  transition:.4s;
+}
+.card:hover{transform:translateY(-10px)}
+
+.certificate{
+  display:none;
+  background:linear-gradient(135deg,#e3f2fd,#fce4ec);
+  padding:40px;
+  border-radius:25px;
+  border:6px double #1976d2;
+  text-align:center;
+}
+
+.chatbot{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:65px;
+  height:65px;
+  background:#1976d2;
+  color:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.chatbox{
+  position:fixed;
+  right:20px;
+  bottom:100px;
+  width:340px;
+  background:white;
+  border-radius:20px;
+  display:none;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+.chatbox header{
+  background:#1976d2;
+  color:white;
+  padding:12px;
+}
+.chatbox .body{
+  height:220px;
+  overflow:auto;
+  padding:10px;
+}
+.chatbox input{
+  width:100%;
+  padding:12px;
+  border:none;
+}
+
+footer{
+  background:#0d47a1;
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <b>Samsidh MindScape</b>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>Mindful Education System</h1>
+    <p>Healthy Mind • Strong Body • Bright Future</p>
+  </div>
+</div>
+
+<section>
+  <h2 class="title">Mindful Practices</h2>
+  <div class="grid">
+    <div class="card">🧘 Breathing Exercise</div>
+    <div class="card">🧠 Super Brain Yoga</div>
+    <div class="card">💗 Loving Kindness</div>
+    <div class="card">🌿 Meditation</div>
+    <div class="card">🎯 Focus Training</div>
+    <div class="card">😌 Calm Mind</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="title">Breathing Timer</h2>
+  <center>
+    <h2 id="breathText">Click Start</h2>
+    <h1 id="timer">5</h1>
+    <button onclick="startBreathing()">Start</button>
+  </center>
+</section>
+
+<section>
+  <h2 class="title">Certificate Generator</h2>
+  <input id="name" placeholder="Enter Name">
+  <br><br>
+  <button onclick="generate()">Generate Certificate</button>
+
+  <div class="certificate" id="cert">
+    <h2>Certificate of Participation</h2>
+    <h3 id="certName"></h3>
+    <p>Samsidh Satish Reddy School</p>
+    <p id="date"></p>
+    <button onclick="window.print()">Download</button>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_5a2c9c5c88.mp3">
+</audio>
+
+<button onclick="toggleMusic()" style="position:fixed;left:20px;bottom:20px;padding:12px;border-radius:30px;background:#ff4081;color:white;border:none;">🎵 Music</button>
+
+<div class="chatbot" onclick="toggleChat()">🤖</div>
+
+<div class="chatbox" id="chatbox">
+  <header>Mindful Assistant</header>
+  <div class="body" id="chatBody">
+    <p><b>Bot:</b> Tell me your problem</p>
+  </div>
+  <input onkeypress="chat(event)">
+</div>
+
+<footer>
+  <p>Developed by <b>A. Karthik Reddy</b></p>
+  <p>Samsidh Satish Reddy School</p>
+</footer>
+
+<script>
+let phase="inhale",count=5,interval;
+
+function startBreathing(){
+  clearInterval(interval);
+  interval=setInterval(()=>{
+    document.getElementById("timer").innerText=count;
+    document.getElementById("breathText").innerText=
+      phase==="inhale"?"Inhale 😌":"Exhale 😮‍💨";
+    count--;
+    if(count<0){
+      phase=phase==="inhale"?"exhale":"inhale";
+      count=5;
+    }
+  },1000);
+}
+
+function toggleMusic(){
+  let m=document.getElementById("music");
+  m.paused?m.play():m.pause();
+}
+
+function toggleChat(){
+  let c=document.getElementById("chatbox");
+  c.style.display=c.style.display==="block"?"none":"block";
+}
+
+function chat(e){
+  if(e.key==="Enter"){
+    let msg=e.target.value;
+    let chat=document.getElementById("chatBody");
+    chat.innerHTML+=`<p><b>You:</b> ${msg}</p>`;
+
+    let reply="Relax and breathe slowly.";
+    if(msg.includes("stress")) reply="Try meditation for 5 minutes.";
+    if(msg.includes("head")) reply="Do breathing exercise.";
+    if(msg.includes("tired")) reply="Take rest and drink water.";
+
+    chat.innerHTML+=`<p><b>Bot:</b> ${reply}</p>`;
+    e.target.value="";
+  }
+}
+
+function generate(){
+  document.getElementById("certName").innerText =
+    document.getElementById("name").value;
+  document.getElementById("date").innerText =
+    new Date().toDateString();
+  document.getElementById("cert").style.display="block";
+}
+</script>
+
+</body>
+</html>
